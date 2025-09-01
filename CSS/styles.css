@@ -1,0 +1,306 @@
+/* ===== RESET Y ESTILOS BASE ===== */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+/* ===== ANIMACIONES GLOBALES ===== */
+@keyframes rainbow {
+    0% { color: #ff0000; }
+    16% { color: #ff8000; }
+    33% { color: #ffff00; }
+    50% { color: #00ff00; }
+    66% { color: #0080ff; }
+    83% { color: #8000ff; }
+    100% { color: #ff0000; }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-20px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 20px #ff00ff); }
+    to { filter: drop-shadow(0 0 40px #00ffff); }
+}
+
+@keyframes hueRotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(360deg) scale(5) translateX(0); }
+    25% { transform: rotate(360deg) scale(5) translateX(-10px); }
+    75% { transform: rotate(360deg) scale(5) translateX(10px); }
+}
+
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes spin {
+    from { transform: scale(1.05) rotate(0deg); }
+    to { transform: scale(1.05) rotate(360deg); }
+}
+
+@keyframes calculadoraFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    75% { transform: translateY(10px) rotate(-1deg); }
+}
+
+@keyframes calculadoraGlow {
+    from { 
+        box-shadow: 0 0 50px 0 rgba(255, 0, 255, 0.8), 
+                    0 0 100px 0 rgba(0, 255, 255, 0.6); 
+    }
+    to { 
+        box-shadow: 0 0 80px 0 rgba(255, 0, 255, 1), 
+                    0 0 150px 0 rgba(0, 255, 255, 1); 
+    }
+}
+
+@keyframes displayGlow {
+    0% { 
+        box-shadow: 0 0 20px #ff00ff, 
+                    inset 0 0 20px rgba(255, 0, 255, 0.3);
+        text-shadow: 0 0 10px #ff00ff;
+    }
+    50% { 
+        box-shadow: 0 0 40px #00ffff, 
+                    inset 0 0 40px rgba(0, 255, 255, 0.3);
+        text-shadow: 0 0 20px #00ffff;
+    }
+    100% { 
+        box-shadow: 0 0 20px #ff00ff, 
+                    inset 0 0 20px rgba(255, 0, 255, 0.3);
+        text-shadow: 0 0 10px #ff00ff;
+    }
+}
+
+@keyframes numberRainbow {
+    0% { color: #ff0000; }
+    20% { color: #00ff00; }
+    40% { color: #0000ff; }
+    60% { color: #ffff00; }
+    80% { color: #ff00ff; }
+    100% { color: #ff0000; }
+}
+
+/* ===== ELEMENTOS DE LA PÁGINA ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff0080);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+}
+
+h1 {
+    color: rgb(0, 0, 45);
+    margin-bottom: 1rem;
+    animation: rainbow 2s linear infinite, bounce 1s ease-in-out infinite alternate;
+    text-shadow: 2px 2px 4px #ff00ff, -2px -2px 4px #00ffff;
+}
+
+img {
+    transition: transform 10.3s ease;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite, 
+               glow 2s ease-in-out infinite alternate, 
+               hueRotate 5s linear infinite;
+}
+
+img:hover {
+    transform: rotate(360deg) scale(5);
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+/* ===== PANEL DE RESPUESTA ===== */
+.display {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d, #1a1a1a);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.6), 
+                inset 0 0 20px rgba(0, 0, 0, 0.8);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    animation: displayGlow 2s ease-in-out infinite;
+}
+
+.display::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff0080);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    border-radius: 17px;
+    z-index: -1;
+}
+
+.resultado {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00ff00;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px #00ff00;
+    animation: numberRainbow 3s linear infinite;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 10px;
+}
+
+.operacion {
+    font-size: 1.2rem;
+    color: #888;
+    min-height: 30px;
+    text-align: right;
+    padding: 0 10px;
+    animation: rainbow 4s linear infinite;
+}
+
+/* ===== TECLADO ===== */
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.teclado .btn-cero {
+    grid-column: span 2;
+}
+
+.teclado .btn-igual {
+    grid-column: span 1;
+}
+
+/* ===== BOTONES ===== */
+button {
+    background-color: #9a0040;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 10px;
+    font-size: 1.3rem;
+    color: #0f0035;
+    box-shadow: 4px 4px 10px #ccc, -4px -4px 10px #fff;
+    transition: all 5.5s, transform 0.6s;
+    cursor: pointer;
+    animation: buttonPulse 2s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    background-color: #000000;
+    color: #fff;
+    transform: scale(1.05);
+    animation: spin 1s linear infinite, rainbow 0.5s linear infinite;
+    box-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff;
+}
+
+/* Estilos específicos para diferentes tipos de botones */
+.btn-funcion {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: #fff;
+    animation: buttonPulse 1.5s ease-in-out infinite;
+}
+
+.btn-operador {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: #fff;
+    animation: buttonPulse 1.8s ease-in-out infinite;
+}
+
+.btn-numero {
+    background: linear-gradient(135deg, #a8e6cf, #88d8c0);
+    color: #333;
+    animation: buttonPulse 2.2s ease-in-out infinite;
+}
+
+.btn-igual {
+    background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+    color: #fff;
+    animation: buttonPulse 1.2s ease-in-out infinite;
+}
+
+/* ===== CALCULADORA ===== */
+.calculadora {
+    background: linear-gradient(135deg, #367f5d, #ff6b6b, #4ecdc4, #45b7d1);
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease infinite;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 50px 0 rgba(255, 0, 255, 0.8), 
+                0 0 100px 0 rgba(0, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 350px;
+    animation: calculadoraFloat 4s ease-in-out infinite, 
+               calculadoraGlow 2s ease-in-out infinite alternate;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.calculadora::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff0080, #ff00ff);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    border-radius: 23px;
+    z-index: -1;
+}
+
+/* uwu */
